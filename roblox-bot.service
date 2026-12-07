@@ -1,0 +1,13 @@
+[Unit]
+Description=Roblox Trading Discord Bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+WorkingDirectory=/root/roblox-bot
+ExecStart=/root/roblox-bot/venv/bin/python bot.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
