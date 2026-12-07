@@ -1,3 +1,5 @@
+cd /root/roblox-bot
+cat > bot.py <<'EOF'
 import os
 import json
 import time
@@ -11,9 +13,10 @@ from discord.ext import tasks
 from dotenv import load_dotenv
 
 load_dotenv()
-TOKEN = os.getenv("MTU3OTU1NDc1MzU5ODQ2NDA5Mw.G9pfxf.JNFMJei5LXqq9yWR1JS4Mqy0nsuwhvKmgwsP04")
-GEMINI_KEY = os.getenv("AQ.Ab8RN6Lzzm1Eg5UrF1DrS2mZ3Q539I4NvPhVJ847gYvKofwUHg")
+TOKEN = os.getenv("DISCORD_TOKEN")
+GEMINI_KEY = os.getenv("GEMINI_API_KEY")
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
+
 API_URLS = [
     "https://api.rolimons.com/items/v1/itemdetails",
     "https://www.rolimons.com/itemapi/itemdetails",
@@ -345,3 +348,5 @@ if __name__ == "__main__":
     if not TOKEN:
         raise SystemExit("DISCORD_TOKEN belum diisi di .env")
     client.run(TOKEN)
+EOF
+python3 -m py_compile bot.py && echo "bot.py OK"
